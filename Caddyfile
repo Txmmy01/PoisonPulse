@@ -1,4 +1,4 @@
-# Caddy serves the static creator site and obtains HTTPS certificates automatically.
+# Public creator website
 www.poisonpulse.de {
   redir https://poisonpulse.de{uri} permanent
 }
@@ -13,7 +13,15 @@ poisonpulse.de {
     X-Frame-Options SAMEORIGIN
   }
 }
-# Enable this site only after Pelican Panel is installed and listening on 127.0.0.1:8081.
-# panel.poisonpulse.de {
-#   reverse_proxy 127.0.0.1:8081
-# }
+
+# Pelican Panel container is attached to the same private Docker network.
+panel.poisonpulse.de {
+  encode zstd gzip
+  reverse_proxy pelican-panel:80
+}
+
+# Wings API is proxied over HTTPS. Wings itself must listen on port 8080
+# with api.ssl.enabled=false; block public access to TCP 8080 in the host firewall.
+node.poisonpulse.de {
+  reverse_proxy host.docker.internal:8080
+}
