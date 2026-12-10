@@ -10,18 +10,23 @@ services:
     volumes:
       - pelican-data:/pelican-data
       - pelican-logs:/var/www/html/storage/logs
-      - pelican-plugins:/var/www/html/plugins
+      - type: volume
+        source: pelican-data
+        target: /var/www/html/plugins
+        volume:
+          subpath: plugins
     environment:
       XDG_DATA_HOME: /pelican-data
       APP_URL: "https://panel.poisonpulse.de"
       BEHIND_PROXY: "true"
       TRUSTED_PROXIES: "172.30.0.0/24"
+      APP_ENV: "production"
+      APP_DEBUG: "false"
     networks:
       - proxy
 volumes:
   pelican-data:
   pelican-logs:
-  pelican-plugins:
 networks:
   proxy:
     external: true
