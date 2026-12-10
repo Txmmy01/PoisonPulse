@@ -1,0 +1,19 @@
+# Caddy serves the static creator site and obtains HTTPS certificates automatically.
+www.poisonpulse.de {
+  redir https://poisonpulse.de{uri} permanent
+}
+poisonpulse.de {
+  encode zstd gzip
+  root * /srv/poisonpulse
+  try_files {path} {path}/ /index.html
+  file_server
+  header {
+    X-Content-Type-Options nosniff
+    Referrer-Policy strict-origin-when-cross-origin
+    X-Frame-Options SAMEORIGIN
+  }
+}
+# Enable this site only after Pelican Panel is installed and listening on 127.0.0.1:8081.
+# panel.poisonpulse.de {
+#   reverse_proxy 127.0.0.1:8081
+# }
