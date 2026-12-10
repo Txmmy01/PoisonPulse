@@ -1,3 +1,7 @@
+{
+  email tommyyt2026@gmail.com
+}
+
 # Public creator website
 www.poisonpulse.de {
   redir https://poisonpulse.de{uri} permanent
