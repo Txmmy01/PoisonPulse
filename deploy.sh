@@ -27,7 +27,7 @@ fi
 BASE="/opt/poisonpulse"
 mkdir -p "$BASE/site"
 cp -a index.html clan assets "$BASE/site/"
-cp Caddyfile docker-compose.yml "$BASE/"
+cp Caddyfile docker-compose.yml pelican-compose.yml "$BASE/"
 cd "$BASE"
 echo "Starte PoisonPulse-Webseite und Reverse Proxy …"
 docker compose up -d
